@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vocal Coach Prototype</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <h1>Vocal Coach Prototype</h1>
+        <p class="subtitle">Real-time pitch and onset detection</p>
+      </header>
+
+      <section class="controls">
+        <button id="startBtn">Start microphone</button>
+        <button id="stopBtn" disabled>Stop</button>
+        <span id="status" class="status">Idle</span>
+      </section>
+
+      <section class="readout">
+        <div class="readout-card">
+          <span class="label">Note</span>
+          <span id="noteName" class="value-large">—</span>
+        </div>
+        <div class="readout-card">
+          <span class="label">Frequency</span>
+          <span id="frequency" class="value">— Hz</span>
+        </div>
+        <div class="readout-card">
+          <span class="label">Cents</span>
+          <span id="cents" class="value">—</span>
+        </div>
+        <div class="readout-card">
+          <span class="label">Clarity</span>
+          <span id="clarity" class="value">—</span>
+        </div>
+        <div class="readout-card">
+          <span class="label">Onsets</span>
+          <span id="onsetCount" class="value">0</span>
+        </div>
+        <div class="readout-card">
+          <span class="label">Latency</span>
+          <span id="latency" class="value">— ms</span>
+        </div>
+      </section>
+
+      <section class="canvases">
+        <div class="canvas-block">
+          <span class="canvas-label">Waveform</span>
+          <canvas id="waveformCanvas" width="900" height="120"></canvas>
+        </div>
+        <div class="canvas-block">
+          <span class="canvas-label">Pitch curve (last 5 s, onsets marked)</span>
+          <canvas id="pitchCanvas" width="900" height="220"></canvas>
+        </div>
+      </section>
+
+      <footer>
+        <p>
+          Pitch: <a href="https://github.com/ianprime0509/pitchy" target="_blank" rel="noopener">pitchy</a> (YIN)
+          · Onsets: spectral flux
+          · Source: <a href="https://github.com/perc123/vocal-coach-prototype" target="_blank" rel="noopener">github.com/perc123/vocal-coach-prototype</a>
+        </p>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
